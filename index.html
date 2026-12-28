@@ -1,81 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#11111b">
-  <meta name="description" content="Discover real-world colors with your camera. Capture HEX, RGB and HSL values with COLOR CAM.">
-  <title>COLOR CAM — Creative Color Studio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171717">
+<meta name="description" content="COLOR CAM — capture real-world colors and transform your screen instantly.">
+<title>COLOR CAM — Live Color Capture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="navbar">
-    <a class="logo" href="#" aria-label="COLOR CAM home"><span class="logo-mark">◉</span> COLOR<span>CAM</span></a>
-    <div class="nav-right"><span class="status-dot"></span><span>YOUR LIVE COLOR STUDIO</span></div>
-  </header>
-
-  <main class="container">
-    <section class="hero">
-      <div class="eyebrow"><span></span> REAL WORLD. REAL COLORS.</div>
-      <h1>See a color.<br><span>Capture its magic.</span></h1>
-      <p>Point your camera at anything and turn the colors around you into a digital palette.</p>
-    </section>
-
-    <section class="studio-grid">
-      <article class="panel camera-panel">
-        <div class="panel-heading">
-          <div><span class="section-kicker">01 / DISCOVER</span><h2>Camera studio</h2></div>
-          <span class="camera-state" id="cameraStatus">CAMERA OFF</span>
-        </div>
-        <div class="camera-box" id="cameraBox">
-          <video id="camera" autoplay playsinline muted></video>
-          <canvas id="cameraCanvas" hidden></canvas>
-          <div class="camera-placeholder" id="placeholder">
-            <div class="camera-icon">⌁</div><h3>Your canvas is waiting</h3>
-            <p>Start the camera to explore colors around you.</p>
-          </div>
-          <div class="aim-reticle" aria-hidden="true"><i></i></div>
-          <div class="camera-tip" id="cameraTip">CENTER PIXEL · LIVE PREVIEW</div>
-        </div>
-        <div class="camera-actions">
-          <button class="button button-primary" id="startCamera"><span>▶</span> Start camera</button>
-          <button class="button button-quiet" id="stopCamera" disabled>Stop</button>
-          <button class="button button-outline" id="captureColor" disabled>◎ Capture color</button>
-        </div>
-        <p class="helper-text">Live mode reads the center pixel. Click or tap anywhere on the camera image to sample that exact spot.</p>
-        <p class="error-message" id="cameraError" role="alert"></p>
-      </article>
-
-      <article class="panel result-panel">
-        <div class="panel-heading">
-          <div><span class="section-kicker">02 / IDENTIFY</span><h2>Color discovery</h2></div>
-          <span class="live-label"><span></span> LIVE COLOR</span>
-        </div>
-        <div class="color-swatch" id="colorPreview"><span id="swatchLabel">YOUR COLOR</span></div>
-        <div class="color-title-row"><div><span class="section-kicker">SELECTED COLOR</span><h3 id="hexValue">#A855F7</h3></div><button class="icon-button" id="favoriteColor" title="Save color" aria-label="Save color">♡</button></div>
-        <div class="color-values">
-          <div class="value-card"><span>RGB</span><strong id="rgbValue">168, 85, 247</strong><button class="copy-button" data-copy="rgb" aria-label="Copy RGB">COPY</button></div>
-          <div class="value-card"><span>HSL</span><strong id="hslValue">275, 91%, 65%</strong><button class="copy-button" data-copy="hsl" aria-label="Copy HSL">COPY</button></div>
-        </div>
-        <div class="result-actions">
-          <button class="button button-primary" id="copyHex">Copy HEX code</button>
-          <button class="button button-outline" id="applyTheme">Apply as theme ↗</button>
-        </div>
-        <p class="toast" id="toast" aria-live="polite"></p>
-      </article>
-    </section>
-
-    <section class="collection-section">
-      <div class="collection-heading"><div><span class="section-kicker">03 / COLLECT</span><h2>Your color collection</h2><p>Colors you capture are saved here during this visit.</p></div><button class="text-button" id="clearHistory">Clear collection</button></div>
-      <div class="color-history" id="colorHistory"><div class="empty-state">Your captured colors will appear here.</div></div>
-    </section>
-    <section class="privacy-note"><span>✳</span><p><strong>Camera privacy:</strong> Your camera is used locally in this browser. COLOR CAM does not upload or store camera footage.</p></section>
-  </main>
-  <footer><span>COLOR<span class="footer-accent">CAM</span></span><span>Find the extraordinary in every shade.</span><span>© 2026</span></footer>
-  <script src="script.js"></script>
+<main class="experience" id="experience">
+  <header class="topbar"><a class="brand" href="#">COLOR<span>CAM</span><i></i></a><span class="top-note" id="status">COLOR YOUR WORLD</span></header>
+  <section class="center-stage">
+    <div class="eyebrow" id="eyebrow">REAL WORLD / DIGITAL COLOR</div>
+    <div class="hex-code" id="hexCode" aria-live="polite">#A855F7</div>
+    <p class="subline" id="subline">One click. Infinite shades.</p>
+    <button class="capture-button" id="captureButton"><span class="button-icon">◉</span><span id="buttonText">START LIVE CAPTURE</span></button>
+    <p class="hint" id="hint">Allow camera access to begin · Point at any color</p>
+  </section>
+  <aside class="camera-card" id="cameraCard" aria-label="Live camera preview">
+    <div class="camera-head"><span><i class="record-dot"></i> LIVE CAMERA</span><button id="closeCamera" aria-label="Stop camera">×</button></div>
+    <video id="camera" autoplay playsinline muted></video>
+    <canvas id="cameraCanvas" hidden></canvas>
+    <div class="camera-crosshair"></div>
+    <div class="camera-foot">CENTER COLOR DETECTION</div>
+  </aside>
+  <div class="bottom-bar"><span>COLOR CAM / 001</span><span>MADE TO SEE DIFFERENTLY</span><span id="mode">READY</span></div>
+  <p class="error" id="error" role="alert"></p>
+</main>
+<script src="script.js"></script>
 </body>
 </html>
